@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гамак и Роса</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg:#EEF6F5;
+    --surface:#FFFFFF;
+    --surface-2:#E4EFEE;
+    --ink:#0E3B47;
+    --ink-soft:#4C6B70;
+    --line:#CFE3E1;
+    --line-soft:#DCEDEB;
+    --teal:#1B6B78;
+    --teal-tint:#DCEEEC;
+    --roe:#D96A3B;
+    --roe-tint:#FBE7DC;
+    --on-teal:#F3FBFA;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0B2027;
+      --surface:#122E36;
+      --surface-2:#173842;
+      --ink:#EAF4F3;
+      --ink-soft:#9FBCBE;
+      --line:#1F4750;
+      --line-soft:#1A3D46;
+      --teal:#5BC0BA;
+      --teal-tint:#173D3E;
+      --roe:#E68B5D;
+      --roe-tint:#3A2419;
+      --on-teal:#062125;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0B2027;
+    --surface:#122E36;
+    --surface-2:#173842;
+    --ink:#EAF4F3;
+    --ink-soft:#9FBCBE;
+    --line:#1F4750;
+    --line-soft:#1A3D46;
+    --teal:#5BC0BA;
+    --teal-tint:#173D3E;
+    --roe:#E68B5D;
+    --roe-tint:#3A2419;
+    --on-teal:#062125;
+  }
+
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Public Sans',-apple-system,'Segoe UI',sans-serif;line-height:1.55;}
+  ::selection{background:var(--teal-tint);color:var(--ink);}
+  h1,h2,h3,h4{font-family:'Bricolage Grotesque',Georgia,serif;text-wrap:balance;margin:0;}
+  .mono{font-family:'IBM Plex Mono','SF Mono',monospace;}
+  a{color:var(--teal);}
+
+  /* ---- masthead ---- */
+  .masthead{max-width:960px;margin:0 auto;padding:52px 24px 8px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;}
+  h1.title{font-size:clamp(30px,4.6vw,42px);font-weight:700;letter-spacing:-.01em;}
+  .subtitle{margin-top:12px;font-size:16px;color:var(--ink-soft);max-width:64ch;}
+
+  /* ---- company switch ---- */
+  .switch-bar{max-width:960px;margin:28px auto 0;padding:0 24px;display:flex;gap:10px;position:sticky;top:0;z-index:30;background:var(--bg);padding-top:16px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+  .switch-btn{
+    font-family:'Bricolage Grotesque',serif;font-size:16px;font-weight:600;
+    padding:9px 20px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);cursor:pointer;
+  }
+  .switch-btn.active{background:var(--teal);color:var(--on-teal);border-color:var(--teal);}
+
+  /* ---- shell (per company) ---- */
+  .co-shell{display:none;}
+  .co-shell.active{display:block;}
+  .shell-inner{max-width:1120px;margin:0 auto;padding:0 24px 100px;display:grid;grid-template-columns:200px 1fr;gap:44px;}
+  @media (max-width:760px){.shell-inner{grid-template-columns:1fr;}.rail{position:static !important;}}
+
+  .rail{position:sticky;top:70px;align-self:start;padding-top:34px;}
+  .rail a{
+    display:block;font-size:13.5px;color:var(--ink-soft);text-decoration:none;padding:7px 0 7px 14px;
+    border-left:2px solid var(--line);
+  }
+  .rail a.on{color:var(--teal);border-left-color:var(--teal);font-weight:600;}
+
+  main.doc{padding-top:34px;}
+  section{scroll-margin-top:64px;margin-bottom:52px;}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .sec-head h2{font-size:21px;font-weight:700;color:var(--ink);white-space:nowrap;}
+  .sec-head .rule{height:1px;background:var(--line);flex:1;}
+
+  .co-title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px;}
+  .co-title-row h2.co-name{font-size:28px;font-weight:700;color:var(--ink);}
+  .co-title-row .co-sub{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);}
+  .pub-chip{
+    display:inline-block;margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;
+    padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink-soft);background:var(--surface);
+  }
+
+  /* ---- facts ---- */
+  .facts{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:22px 24px;}
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;}
+  .fact-item{font-size:14px;}
+  .fact-item .k{display:block;color:var(--ink-soft);font-size:11.5px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+  .fact-item .v{font-variant-numeric:tabular-nums;}
+  .rooms{margin-top:18px;border-top:1px solid var(--line-soft);padding-top:18px;}
+  table.room-table{width:100%;border-collapse:collapse;font-size:14px;}
+  table.room-table th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;padding:6px 8px 8px 0;border-bottom:1px solid var(--line-soft);}
+  table.room-table td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line-soft);}
+  table.room-table td.price{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  table.room-table tr:last-child td{border-bottom:none;}
+
+  /* ---- brand ---- */
+  .brand-note{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px;max-width:70ch;}
+  .swatches{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+  .swatch{width:68px;}
+  .swatch .chip{height:46px;border-radius:8px;border:1px solid var(--line);}
+  .swatch .lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft);margin-top:6px;display:block;text-align:center;}
+  .brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+  .brand-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .brand-card .bk{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;display:block;}
+  .brand-card p{margin:0;font-size:14px;}
+
+  /* ---- cycle band ---- */
+  .cycle-note{font-size:14.5px;color:var(--ink-soft);margin-bottom:20px;max-width:70ch;}
+  .cycle-band{display:flex;align-items:stretch;gap:0;}
+  .cycle-node{flex:1;display:flex;flex-direction:column;gap:8px;position:relative;padding-top:30px;}
+  .cycle-node .dot{position:absolute;top:0;left:0;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#F3FBFA;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;}
+  .cycle-node .line{position:absolute;top:13px;left:26px;right:0;height:1px;background:var(--line);}
+  .cycle-node:last-child .line{display:none;}
+  .cycle-node h4{font-size:15px;font-weight:600;}
+  .cycle-node p{margin:0;font-size:13px;color:var(--ink-soft);}
+
+  /* ---- news ---- */
+  .news-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:24px 26px;margin-bottom:18px;}
+  .n-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:10px;}
+  .n-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);margin-bottom:6px;display:block;}
+  .news-card h3{font-size:19px;font-weight:700;line-height:1.32;}
+  .news-tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:99px;white-space:nowrap;flex-shrink:0;margin-top:4px;background:var(--teal-tint);color:var(--teal);}
+  .why-line{font-size:14px;color:var(--ink-soft);margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line-soft);}
+  .news-block{margin-top:16px;}
+  .news-block .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;display:block;}
+  .news-block ul{margin:0;padding-left:19px;font-size:14.5px;}
+  .news-block li{margin-bottom:5px;}
+  .news-block li:last-child{margin-bottom:0;}
+  .seo-row{display:flex;flex-wrap:wrap;gap:7px;}
+  .seo-pill{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--roe-tint);color:var(--roe);padding:5px 10px;border-radius:6px;}
+  .cover-box{margin-top:16px;background:var(--surface-2);border-radius:8px;padding:13px 15px;font-size:14px;}
+  .cta-box{margin-top:14px;font-size:14px;}
+  .cta-box b{color:var(--roe);}
+
+  /* ---- stories ---- */
+  .stories-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media (max-width:640px){.stories-grid{grid-template-columns:1fr;}}
+  .story-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:22px 24px;}
+  .story-card h3{font-size:17px;font-weight:700;margin-bottom:14px;}
+  .screens{display:flex;gap:10px;margin-bottom:14px;}
+  .screen{flex:1;border:1px dashed var(--line);border-radius:8px;padding:12px;min-width:0;}
+  .screen .s-lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;display:block;}
+  .screen.cover{display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:12.5px;text-align:center;}
+  .screen ul{margin:0;padding-left:16px;font-size:13.3px;}
+  .screen li{margin-bottom:4px;}
+  .screen li:last-child{margin-bottom:0;}
+  .design-note{background:var(--surface-2);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--ink-soft);}
+  .design-note b{color:var(--ink);}
+
+  /* ---- sources ---- */
+  .src-list{list-style:none;margin:0;padding:0;font-size:14.5px;}
+  .src-list li{padding:9px 0;border-bottom:1px solid var(--line-soft);}
+  .src-list li:last-child{border-bottom:none;}
+  .src-list a{word-break:break-all;}
+</style>
+</head>
+<body>
+<div class="masthead">
+  <div class="eyebrow">ТЗ на контент · этап 1 · новости и сторис</div>
+  <h1 class="title">Гамак и Роса</h1>
+  <p class="subtitle">Два хостела в Казани — «Гамак» и «Роса». На каждый объект: 2 темы для новостей и 2 темы для сторис, подготовленные по фактам компании и на основе фирменного направления бренда.</p>
+</div>
+
+<div class="switch-bar">
+  <button class="switch-btn active" data-co="gamak" onclick="switchCo('gamak')">Гамак</button>
+  <button class="switch-btn" data-co="rosa" onclick="switchCo('rosa')">Роса</button>
+</div>
+
+<!-- ============ ГАМАК ============ -->
+<div class="co-shell active" data-co="gamak">
+  <div class="shell-inner">
+    <nav class="rail" data-co="gamak">
+      <a href="#gamak-company">Компания</a>
+      <a href="#gamak-brand">Мини-брендбук</a>
+      <a href="#gamak-cycle">Логика цикла</a>
+      <a href="#gamak-news">Новости</a>
+      <a href="#gamak-stories">Сторис</a>
+      <a href="#gamak-sources">Источники</a>
+    </nav>
+    <main class="doc">
+
+      <section id="gamak-company">
+        <div class="co-title-row"><h2 class="co-name">Гамак</h2><span class="co-sub">хостел · Казань, ул. Горького, 6</span></div>
+        <span class="pub-chip">Публикация — карточка компании на Яндекс Картах</span>
+        <div class="sec-head" style="margin-top:26px;"><h2>Компания</h2><div class="rule"></div></div>
+        <div class="facts">
+          <div class="fact-grid">
+            <div class="fact-item"><span class="k">Заселение</span><span class="v">круглосуточно</span></div>
+            <div class="fact-item"><span class="k">Рейтинг</span><span class="v">4,6 из 5 · 152 отзыва</span></div>
+            <div class="fact-item"><span class="k">Расположение</span><span class="v">рядом с центром города и парком — 98% положительных оценок гостей</span></div>
+            <div class="fact-item"><span class="k">Персонал / атмосфера</span><span class="v">87% / 87% положительных оценок</span></div>
+            <div class="fact-item"><span class="k">Удобства</span><span class="v">парковка, Wi-Fi, оплата картой, общая кухня, столовая, трансфер, компьютер в бизнес-уголке</span></div>
+            <div class="fact-item"><span class="k">Особые условия</span><span class="v">приём гостей с животными</span></div>
+            <div class="fact-item"><span class="k">Контакты</span><span class="v mono">+7 937 597-05-66 (WhatsApp)</span></div>
+          </div>
+          <div class="rooms">
+            <table class="room-table">
+              <tr><th>Номер</th><th>Состав</th><th>Цена</th></tr>
+              <tr><td>Трёхместный</td><td>3 отдельные кровати</td><td class="price">2 700 ₽</td></tr>
+              <tr><td>Стандартный двухместный</td><td>2 отдельные кровати</td><td class="price">2 400 ₽</td></tr>
+              <tr><td>Семейный двухместный</td><td>1 двуспальная кровать</td><td class="price">2 400 ₽</td></tr>
+              <tr><td colspan="2">Цена за место</td><td class="price">800–1 500 ₽</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="gamak-brand">
+        <div class="sec-head"><h2>Мини-брендбук</h2><div class="rule"></div></div>
+        <p class="brand-note">После анализа ресурсов компании определены фирменные цвета, типографика и фотостиль — их придерживаемся при подготовке макетов для новостей и сторис.</p>
+        <div class="swatches">
+          <div class="swatch"><div class="chip" style="background:#E7DFCF"></div><span class="lbl">#E7DFCF</span></div>
+          <div class="swatch"><div class="chip" style="background:#4B6650"></div><span class="lbl">#4B6650</span></div>
+          <div class="swatch"><div class="chip" style="background:#7A4B33"></div><span class="lbl">#7A4B33</span></div>
+          <div class="swatch"><div class="chip" style="background:#2B2A25"></div><span class="lbl">#2B2A25</span></div>
+        </div>
+        <div class="brand-grid">
+          <div class="brand-card"><span class="bk">Палитра</span><p>Тёплый песочный фон, хвойный зелёный акцент, приглушённая охра, графит текста</p></div>
+          <div class="brand-card"><span class="bk">Типографика</span><p>Простой гротеск без засечек — дружелюбный, некатегоричный тон</p></div>
+          <div class="brand-card"><span class="bk">Фотостиль</span><p>Естественный свет, бытовые кадры кухни и зон отдыха, без глянца и постановочности</p></div>
+          <div class="brand-card"><span class="bk">Тон текста</span><p>Неформальный, гостеприимный, без канцелярита</p></div>
+        </div>
+      </section>
+
+      <section id="gamak-cycle">
+        <div class="sec-head"><h2>Логика цикла</h2><div class="rule"></div></div>
+        <p class="cycle-note">Первый этап раскрывает хостел изнутри: сначала — какие форматы размещения доступны гостю, затем — какой сервис и приём его ждёт.</p>
+        <div class="cycle-band">
+          <div class="cycle-node"><span class="dot">01</span><div class="line"></div><h4>Форматы размещения</h4><p>Какие номера есть и кому какой подходит</p></div>
+          <div class="cycle-node"><span class="dot">02</span><h4>Гостеприимство и сервис</h4><p>Персонал, атмосфера, забота о госте</p></div>
+        </div>
+      </section>
+
+      <section id="gamak-news">
+        <div class="sec-head"><h2>Новости</h2><div class="rule"></div></div>
+
+        <div class="news-card">
+          <div class="n-head">
+            <div><span class="n-num">01</span><h3>Форматы размещения в хостеле Гамак: для компании, пары и семьи</h3></div>
+            <span class="news-tag">экспертная</span>
+          </div>
+          <p class="why-line">Гость выбирает не просто хостел, а конкретный формат под свою поездку — тема закрывает этот вопрос до брони.</p>
+          <div class="news-block">
+            <span class="lbl">Тезисы для копирайтера</span>
+            <ul>
+              <li>Трёхместный номер с тремя отдельными кроватями — подходит компании друзей или коллег</li>
+              <li>Стандартный двухместный с двумя отдельными кроватями — для попутчиков, которые едут вместе, но независимо</li>
+              <li>Семейный двухместный с одной двуспальной кроватью — для пары или семьи</li>
+              <li>Заселение круглосуточно, оплата картой</li>
+              <li>Хостел принимает гостей с животными — можно заселиться с питомцем в любом формате</li>
+            </ul>
+          </div>
+          <div class="news-block">
+            <span class="lbl">SEO-ключи</span>
+            <div class="seo-row">
+              <span class="seo-pill">хостел для компании Казань</span>
+              <span class="seo-pill">семейный номер хостел Казань</span>
+              <span class="seo-pill">виды номеров хостел Казань</span>
+              <span class="seo-pill">хостел с животными Казань</span>
+              <span class="seo-pill">хостел ул. Горького Казань</span>
+            </div>
+          </div>
+          <div class="cover-box"><b>ТЗ на обложку:</b> схематичные силуэты трёх типов номеров (кровати) или сетка «формат — для кого»; тёплый песочно-зелёный фон по фирменной палитре.</div>
+          <div class="cta-box"><b>CTA:</b> подобрать подходящий номер в WhatsApp</div>
+        </div>
+
+        <div class="news-card">
+          <div class="n-head">
+            <div><span class="n-num">02</span><h3>Гостеприимство хостела Гамак: сервис, который отмечают гости</h3></div>
+            <span class="news-tag">вовлекающая</span>
+          </div>
+          <p class="why-line">Персонал и атмосфера получают 87% положительных оценок, а в отзывах гостей прямо благодарят за приём — это доверие ещё до заезда.</p>
+          <div class="news-block">
+            <span class="lbl">Тезисы для копирайтера</span>
+            <ul>
+              <li>Персонал и атмосфера — 87% положительных оценок гостей, одни из лучших показателей карточки</li>
+              <li>В отзывах: «хороший сервис и семейная атмосфера», гости благодарят за приём</li>
+              <li>Помощь с трансфером для гостей</li>
+              <li>Компьютер и рабочее место в бизнес-уголке — удобно в деловой поездке</li>
+              <li>Общая кухня и столовая — место, где гости собираются и общаются</li>
+            </ul>
+          </div>
+          <div class="news-block">
+            <span class="lbl">SEO-ключи</span>
+            <div class="seo-row">
+              <span class="seo-pill">гостеприимный хостел Казань</span>
+              <span class="seo-pill">хостел с хорошим сервисом Казань</span>
+              <span class="seo-pill">хостел для командировки Казань</span>
+              <span class="seo-pill">отзывы хостел Гамак Казань</span>
+              <span class="seo-pill">хостел с трансфером Казань</span>
+            </div>
+          </div>
+          <div class="cover-box"><b>ТЗ на обложку:</b> тёплый кадр общения гостей на кухне или в зоне отдыха; хвойно-зелёный акцент на песочном фоне по фирменной палитре.</div>
+          <div class="cta-box"><b>CTA:</b> почитать отзывы гостей и забронировать место</div>
+        </div>
+      </section>
+
+      <section id="gamak-stories">
+        <div class="sec-head"><h2>Сторис</h2><div class="rule"></div></div>
+        <div class="stories-grid">
+          <div class="story-card">
+            <h3>Форматы размещения</h3>
+            <div class="screens">
+              <div class="screen cover">обложка — визуальный кадр без текста</div>
+              <div class="screen"><span class="s-lbl">Слайд</span><ul><li>3-местный — для компании</li><li>Стандартный 2-местный — для попутчиков</li><li>Семейный 2-местный — для пары/семьи</li><li>Подобрать номер в WhatsApp</li></ul></div>
+            </div>
+            <div class="design-note"><b>Дизайн блока:</b> схема трёх типов кроватей на слайде поверх кадра номера — песочный фон #E7DFCF, акцент хвойный зелёный #4B6650. Фото: заправленная кровать одного из номеров.</div>
+          </div>
+          <div class="story-card">
+            <h3>Гостеприимство и сервис</h3>
+            <div class="screens">
+              <div class="screen cover">обложка — визуальный кадр без текста</div>
+              <div class="screen"><span class="s-lbl">Слайд</span><ul><li>87% гостей довольны персоналом</li><li>«Семейная атмосфера» — из отзывов</li><li>Помощь с трансфером</li><li>Бизнес-уголок для работы</li></ul></div>
+            </div>
+            <div class="design-note"><b>Дизайн блока:</b> тёплый кадр общения на кухне/в зоне отдыха на обложке, текстовый блок на слайде — хвойный зелёный #4B6650 на песочном фоне #E7DFCF. Фото: общая кухня или зона отдыха с гостями.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gamak-sources">
+        <div class="sec-head"><h2>Источники</h2><div class="rule"></div></div>
+        <ul class="src-list">
+          <li><a href="https://yandex.ru/maps/-/CTbrvVlu" target="_blank" rel="noopener">Карточка компании на Яндекс Картах</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ РОСА ============ -->
+<div class="co-shell" data-co="rosa">
+  <div class="shell-inner">
+    <nav class="rail" data-co="rosa">
+      <a href="#rosa-company">Компания</a>
+      <a href="#rosa-brand">Мини-брендбук</a>
+      <a href="#rosa-cycle">Логика цикла</a>
+      <a href="#rosa-news">Новости</a>
+      <a href="#rosa-stories">Сторис</a>
+      <a href="#rosa-sources">Источники</a>
+    </nav>
+    <main class="doc">
+
+      <section id="rosa-company">
+        <div class="co-title-row"><h2 class="co-name">Роса</h2><span class="co-sub">хостел · Казань, ул. Достоевского, 66/17</span></div>
+        <span class="pub-chip">Публикация — карточка компании на Яндекс Картах</span>
+        <div class="sec-head" style="margin-top:26px;"><h2>Компания</h2><div class="rule"></div></div>
+        <div class="facts">
+          <div class="fact-grid">
+            <div class="fact-item"><span class="k">Заселение</span><span class="v">круглосуточно</span></div>
+            <div class="fact-item"><span class="k">Рейтинг</span><span class="v">4,6 из 5</span></div>
+            <div class="fact-item"><span class="k">Из отзывов</span><span class="v">«всё чисто, опрятно», обновлено после ремонта, приветливый хозяин</span></div>
+            <div class="fact-item"><span class="k">Удобства</span><span class="v">Wi-Fi, кондиционер, кухня общего пользования, холодильник, фен, утюг, полотенца и бельё в комплекте</span></div>
+            <div class="fact-item"><span class="k">Рядом</span><span class="v">кафе, паркинг, недалеко от центра города</span></div>
+            <div class="fact-item"><span class="k">Особые условия</span><span class="v">доступная среда для маломобильных гостей, приём питомцев</span></div>
+            <div class="fact-item"><span class="k">Акция</span><span class="v">скидка при заезде от 7 дней</span></div>
+            <div class="fact-item"><span class="k">Контакты</span><span class="v mono">+7 952 033-33-66 (WhatsApp/Telegram)</span></div>
+          </div>
+          <div class="rooms">
+            <table class="room-table">
+              <tr><th>Номер</th><th>Вместимость</th><th>Цена</th></tr>
+              <tr><td>Комната на двоих</td><td>2 человека</td><td class="price">2 500 ₽</td></tr>
+              <tr><td>Комната на троих</td><td>3 человека</td><td class="price">2 900 ₽</td></tr>
+              <tr><td>Комната на четверых</td><td>4 человека</td><td class="price">3 000 ₽</td></tr>
+              <tr><td colspan="2">Цена за место</td><td class="price">800–1 900 ₽</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="rosa-brand">
+        <div class="sec-head"><h2>Мини-брендбук</h2><div class="rule"></div></div>
+        <p class="brand-note">После анализа ресурсов компании определены фирменные цвета, типографика и фотостиль — их придерживаемся при подготовке макетов для новостей и сторис.</p>
+        <div class="swatches">
+          <div class="swatch"><div class="chip" style="background:#FAFAF7;border-color:#CFCABA"></div><span class="lbl">#FAFAF7</span></div>
+          <div class="swatch"><div class="chip" style="background:#7C93A3"></div><span class="lbl">#7C93A3</span></div>
+          <div class="swatch"><div class="chip" style="background:#6E8062"></div><span class="lbl">#6E8062</span></div>
+          <div class="swatch"><div class="chip" style="background:#2A2A28"></div><span class="lbl">#2A2A28</span></div>
+        </div>
+        <div class="brand-grid">
+          <div class="brand-card"><span class="bk">Палитра</span><p>Свежий белый фон, серо-голубой акцент, приглушённый зелёный, графит текста</p></div>
+          <div class="brand-card"><span class="bk">Типографика</span><p>Лёгкий гротеск с воздушными интервалами — ощущение простора и чистоты</p></div>
+          <div class="brand-card"><span class="bk">Фотостиль</span><p>Светлые кадры при дневном свете, крупный план чистого текстиля и обновлённых поверхностей</p></div>
+          <div class="brand-card"><span class="bk">Тон текста</span><p>Заботливый, простой, без канцелярита</p></div>
+        </div>
+      </section>
+
+      <section id="rosa-cycle">
+        <div class="sec-head"><h2>Логика цикла</h2><div class="rule"></div></div>
+        <p class="cycle-note">Первый этап раскрывает хостел изнутри: сначала — вместимость комнат для разных поездок, затем — личное отношение хозяина к гостям.</p>
+        <div class="cycle-band">
+          <div class="cycle-node"><span class="dot">01</span><div class="line"></div><h4>Комнаты и вместимость</h4><p>Варианты на двоих, троих и четверых</p></div>
+          <div class="cycle-node"><span class="dot">02</span><h4>Забота хозяина и уют</h4><p>Личный приём, обновлённый интерьер</p></div>
+        </div>
+      </section>
+
+      <section id="rosa-news">
+        <div class="sec-head"><h2>Новости</h2><div class="rule"></div></div>
+
+        <div class="news-card">
+          <div class="n-head">
+            <div><span class="n-num">01</span><h3>Комнаты в хостеле Роса: варианты для двоих, троих и четверых</h3></div>
+            <span class="news-tag">экспертная</span>
+          </div>
+          <p class="why-line">Вместимость комнаты — первое, что уточняют гости при выборе дат, особенно если едут компанией.</p>
+          <div class="news-block">
+            <span class="lbl">Тезисы для копирайтера</span>
+            <ul>
+              <li>Комната на двоих — для пары или коллег в поездке</li>
+              <li>Комната на троих — для небольшой компании</li>
+              <li>Комната на четверых — для большой компании или семьи</li>
+              <li>Кухня общего пользования и холодильник доступны всем гостям</li>
+              <li>Полотенца и постельное бельё уже включены — ничего не нужно брать с собой</li>
+            </ul>
+          </div>
+          <div class="news-block">
+            <span class="lbl">SEO-ключи</span>
+            <div class="seo-row">
+              <span class="seo-pill">комната на двоих хостел Казань</span>
+              <span class="seo-pill">хостел для компании Казань</span>
+              <span class="seo-pill">хостел на четверых Казань</span>
+              <span class="seo-pill">номера хостел Достоевского</span>
+              <span class="seo-pill">хостел с бельём в комплекте</span>
+            </div>
+          </div>
+          <div class="cover-box"><b>ТЗ на обложку:</b> светлый кадр застеленной комнаты с иконками вместимости (2/3/4 человека); белый фон с серо-голубым акцентом по фирменной палитре.</div>
+          <div class="cta-box"><b>CTA:</b> уточнить свободные даты по телефону</div>
+        </div>
+
+        <div class="news-card">
+          <div class="n-head">
+            <div><span class="n-num">02</span><h3>Хостел Роса: забота хозяина и уют после ремонта</h3></div>
+            <span class="news-tag">вовлекающая</span>
+          </div>
+          <p class="why-line">В отзывах гости отдельно благодарят хозяина за тёплый приём — это то, что выделяет хостел среди конкурентов.</p>
+          <div class="news-block">
+            <span class="lbl">Тезисы для копирайтера</span>
+            <ul>
+              <li>Хостел обновлён после ремонта — гости пишут «вложили душу» в интерьер</li>
+              <li>Хозяин лично встречает гостей и помогает с вопросами по проживанию</li>
+              <li>Рядом кафе и паркинг — удобно после дороги</li>
+              <li>Гости отмечают чистоту и опрятность номеров</li>
+              <li>Рейтинг 4,6 из 5 держится на личном отношении к каждому гостю</li>
+            </ul>
+          </div>
+          <div class="news-block">
+            <span class="lbl">SEO-ключи</span>
+            <div class="seo-row">
+              <span class="seo-pill">уютный хостел Казань</span>
+              <span class="seo-pill">хостел после ремонта Казань</span>
+              <span class="seo-pill">отзывы хостел Роса Казань</span>
+              <span class="seo-pill">гостеприимный хостел Достоевского</span>
+              <span class="seo-pill">хостел с хорошим приёмом Казань</span>
+            </div>
+          </div>
+          <div class="cover-box"><b>ТЗ на обложку:</b> тёплый кадр входной группы или общей зоны отдыха; белый фон #FAFAF7 с серо-голубым акцентом по фирменной палитре.</div>
+          <div class="cta-box"><b>CTA:</b> написать хозяину в WhatsApp</div>
+        </div>
+      </section>
+
+      <section id="rosa-stories">
+        <div class="sec-head"><h2>Сторис</h2><div class="rule"></div></div>
+        <div class="stories-grid">
+          <div class="story-card">
+            <h3>Комнаты и вместимость</h3>
+            <div class="screens">
+              <div class="screen cover">обложка — визуальный кадр без текста</div>
+              <div class="screen"><span class="s-lbl">Слайд</span><ul><li>На двоих — пара, коллеги</li><li>На троих — небольшая компания</li><li>На четверых — большая компания</li><li>Уточнить даты по телефону</li></ul></div>
+            </div>
+            <div class="design-note"><b>Дизайн блока:</b> иконки вместимости (2/3/4) на слайде поверх кадра комнаты — серо-голубой #7C93A3 на белом фоне #FAFAF7. Фото: застеленная комната.</div>
+          </div>
+          <div class="story-card">
+            <h3>Забота хозяина и уют</h3>
+            <div class="screens">
+              <div class="screen cover">обложка — визуальный кадр без текста</div>
+              <div class="screen"><span class="s-lbl">Слайд</span><ul><li>Обновлено после ремонта</li><li>«Вложили душу» — из отзывов</li><li>Хозяин лично встречает гостей</li><li>Написать в WhatsApp</li></ul></div>
+            </div>
+            <div class="design-note"><b>Дизайн блока:</b> тёплый кадр входной группы/общей зоны на обложке, текстовый блок на слайде — зелёный акцент #6E8062 на белом фоне #FAFAF7. Фото: входная группа или общая зона после ремонта.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rosa-sources">
+        <div class="sec-head"><h2>Источники</h2><div class="rule"></div></div>
+        <ul class="src-list">
+          <li><a href="https://hostel-rosa-1776343804048.clients.site/" target="_blank" rel="noopener">Сайт хостела Роса</a></li>
+          <li><a href="https://yandex.ru/maps/-/CTbrvVIt" target="_blank" rel="noopener">Карточка компании на Яндекс Картах</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  function switchCo(co){
+    document.querySelectorAll('.switch-btn').forEach(b=>b.classList.toggle('active', b.dataset.co===co));
+    document.querySelectorAll('.co-shell').forEach(s=>s.classList.toggle('active', s.dataset.co===co));
+  }
+
+  document.querySelectorAll('.rail a').forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      var el = document.querySelector(link.getAttribute('href'));
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  var spyObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var id = entry.target.id;
+        document.querySelectorAll('.rail a').forEach(function(a){
+          a.classList.toggle('on', a.getAttribute('href') === '#'+id);
+        });
+      }
+    });
+  }, {rootMargin:'-72px 0px -70% 0px'});
+
+  document.querySelectorAll('main.doc section').forEach(function(s){ spyObserver.observe(s); });
+</script>
+</body>
+</html>
